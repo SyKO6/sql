@@ -477,8 +477,8 @@ runService.Heartbeat:Connect(function()
         local char = player.Character
         if char then
             local hum = char:FindFirstChildOfClass("Humanoid")
-            if hum and hum.WalkSpeed < 40 then
-                hum.WalkSpeed = 40
+            if hum and hum.WalkSpeed < 50 then
+                hum.WalkSpeed = 50
             end
         end
     end
