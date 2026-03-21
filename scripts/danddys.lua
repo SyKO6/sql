@@ -28,6 +28,7 @@ local red = Color3.new(1, 0, 0)
 local white = Color3.new(1, 1, 1)
 local green = Color3.new(0, 1, 0)
 local purple = Color3.new(0.5, 0, 1)
+local pink    = Color3.fromRGB(250, 138, 138)
 
 -- Colores especiales para items
 local cyan    = Color3.fromRGB(0, 220, 255)    -- celeste brillante
@@ -79,6 +80,8 @@ local function getItemColor(name)
         return cyan
     elseif name == "HealthKit" or name == "Bandage" then
         return magenta
+    elseif name == "HolidayCollectibleItem" then
+        return pink
     elseif name == "FakeCapsule" then
         return red
     elseif name == "ChocolateBox" or name == "PopBottle" or name == "JumperCable" or name == "Valve" then
