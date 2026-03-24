@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Calculadora de Robux</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: #fff;
+      text-align: center;
+      padding: 30px;
+    }
+    .box {
+      background: #1e1e1e;
+      padding: 20px;
+      border-radius: 10px;
+      max-width: 400px;
+      margin: auto;
+      box-shadow: 0 0 10px rgba(0,0,0,0.5);
+    }
+    input {
+      width: 80%;
+      padding: 10px;
+      margin: 10px;
+      border-radius: 5px;
+      border: none;
+      text-align: center;
+    }
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      background: #00b06f;
+      color: white;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    button:hover {
+      background: #00995f;
+    }
+    .result {
+      margin-top: 15px;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <h2>Calculadora de Robux</h2>
+
+    <h3>💸 Si pagas:</h3>
+    <input type="number" id="pago" placeholder="Ej: 6000">
+    <br>
+    <button onclick="calcularRecibe()">Calcular cuánto recibe</button>
+    <div class="result" id="recibe"></div>
+
+    <hr>
+
+    <h3>🎯 Si quieres recibir:</h3>
+    <input type="number" id="quiero" placeholder="Ej: 800">
+    <br>
+    <button onclick="calcularPrecio()">Calcular precio del pase</button>
+    <div class="result" id="precio"></div>
+  </div>
+
+  <script>
+    function calcularRecibe() {
+      let pago = document.getElementById("pago").value;
+      let recibe = pago * 0.6;
+      document.getElementById("recibe").innerText = 
+        "El creador recibe: " + Math.floor(recibe) + " Robux";
+    }
+
+    function calcularPrecio() {
+      let quiero = document.getElementById("quiero").value;
+      let precio = quiero / 0.6;
+      document.getElementById("precio").innerText = 
+        "El pase debería costar: " + Math.ceil(precio) + " Robux";
+    }
+  </script>
+
+</body>
+</html>
