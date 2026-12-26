@@ -18,8 +18,693 @@
   <meta property="og:title" content="Título al compartir">
   <meta property="og:description" content="Descripción al compartir el enlace.">
   <meta property="og:image" content="https://github.io">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      /* Fondo estilo Frutiger Aero (cielo y pasto verde) */
+      background: linear-gradient(180deg, #4fa4e8 0%, #9ad1f5 52%, #b7e48b 78%, #68b038 100%);
+      background-attachment: fixed;
+      overflow-x: hidden;
+    }
+
+    /* Ventana principal Aero Glass */
+    .aero-window {
+      width: 100%;
+      max-width: 820px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      box-shadow: 
+        0 18px 40px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9),
+        inset 0 0 15px rgba(255, 255, 255, 0.4);
+      background: linear-gradient(180deg, 
+        rgba(179, 214, 240, 0.78) 0%, 
+        rgba(220, 238, 252, 0.72) 45%, 
+        rgba(180, 220, 245, 0.78) 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 6px 8px 8px 8px;
+    }
+
+    /* Barra de título */
+    .title-bar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      height: 26px;
+      margin-bottom: 4px;
+      font-size: 12px;
+      color: #2c4a66;
+      text-shadow: 0 0 6px #fff, 0 0 6px #fff;
+    }
+
+    .window-controls {
+      position: absolute;
+      right: 0;
+      top: -6px;
+      display: flex;
+      border: 1px solid rgba(0, 0, 0, 0.35);
+      border-top: none;
+      border-radius: 0 0 5px 5px;
+      overflow: hidden;
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
+    }
+
+    .win-btn {
+      width: 28px;
+      height: 19px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 11px;
+      color: #333;
+      cursor: pointer;
+      background: linear-gradient(180deg, rgba(255,255,255,0.85) 0%, rgba(200,220,235,0.6) 49%, rgba(160,190,215,0.7) 50%, rgba(210,230,245,0.85) 100%);
+      border-right: 1px solid rgba(0, 0, 0, 0.25);
+    }
+
+    .win-btn:hover {
+      background: linear-gradient(180deg, #fff 0%, #c8e6ff 49%, #7fc4ff 50%, #c8e6ff 100%);
+    }
+
+    .win-btn.close {
+      width: 42px;
+      border-right: none;
+      color: #fff;
+      font-weight: bold;
+      background: linear-gradient(180deg, #f3a697 0%, #e06d58 49%, #c9442e 50%, #e6816f 100%);
+      text-shadow: 0 1px 2px rgba(0,0,0,0.4);
+    }
+
+    .win-btn.close:hover {
+      background: linear-gradient(180deg, #ffbeb0 0%, #f05a40 49%, #d12e15 50%, #ff7a61 100%);
+    }
+
+    /* Barra de navegación (Flechas, URL, Buscar) */
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      padding: 2px 4px;
+    }
+
+    .nav-arrows {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .arrow-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid #1f4f82;
+      color: #fff;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at 50% 25%, #84c5ff 0%, #2b7de9 50%, #1656a8 100%);
+      box-shadow: inset 0 2px 2px rgba(255,255,255,0.7), 0 1px 3px rgba(0,0,0,0.3);
+    }
+
+    .arrow-btn:hover {
+      filter: brightness(1.12);
+    }
+
+    .address-bar {
+      flex: 1;
+      height: 28px;
+      background: linear-gradient(180deg, #f2f8fd 0%, #ffffff 45%, #eaf3fb 100%);
+      border: 1px solid #8eaac4;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 10px;
+      font-size: 12px;
+      color: #4f6f8a;
+      box-shadow: inset 0 1px 2px rgba(0,0,0,0.1), 0 1px 0 rgba(255,255,255,0.7);
+    }
+
+    .search-box {
+      width: 140px;
+      height: 28px;
+      background: linear-gradient(180deg, #f2f8fd 0%, #ffffff 45%, #eaf3fb 100%);
+      border: 1px solid #8eaac4;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 8px;
+      box-shadow: inset 0 1px 2px rgba(0,0,0,0.1);
+    }
+
+    .search-box input {
+      border: none;
+      background: transparent;
+      outline: none;
+      width: 100%;
+      font-size: 12px;
+      color: #3a5a75;
+    }
+
+    /* Contenedor interior blanco */
+    .browser-inner {
+      background: #ffffff;
+      border: 1px solid #8eaac4;
+      border-radius: 4px 4px 2px 2px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+      overflow: hidden;
+    }
+
+    /* Barra de favoritos */
+    .bookmarks-bar {
+      background: linear-gradient(180deg, #eef6fc 0%, #dcebf7 100%);
+      border-bottom: 1px solid #c5d9e8;
+      padding: 4px 10px;
+      font-size: 11px;
+      color: #4a6b88;
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .bookmark-item {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .bookmark-item:hover {
+      text-decoration: underline;
+    }
+
+    /* Pestañas */
+    .tabs-bar {
+      display: flex;
+      background: #dbeaf5;
+      padding: 4px 6px 0 6px;
+      gap: 3px;
+      border-bottom: 1px solid #b5cce0;
+    }
+
+    .tab-btn {
+      flex: 1;
+      max-width: 160px;
+      padding: 6px 10px;
+      font-size: 12px;
+      color: #3e5b73;
+      background: linear-gradient(180deg, #f2f8fc 0%, #d4e6f4 100%);
+      border: 1px solid #b5cce0;
+      border-bottom: none;
+      border-radius: 4px 4px 0 0;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .tab-btn:hover {
+      background: linear-gradient(180deg, #ffffff 0%, #e1effa 100%);
+    }
+
+    .tab-btn.active {
+      background: #ffffff;
+      font-weight: 600;
+      color: #1f3c54;
+      position: relative;
+      top: 1px;
+      padding-bottom: 7px;
+      border-color: #9cb8d1;
+    }
+
+    /* Cuerpo principal (2 columnas) */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      min-height: 360px;
+    }
+
+    /* Columna Izquierda (Perfil) */
+    .sidebar {
+      padding: 16px;
+      border-right: 1px solid #d5e4f0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      background: linear-gradient(180deg, #ffffff 0%, #f5fafe 100%);
+    }
+
+    .avatar-frame {
+      width: 170px;
+      height: 170px;
+      border-radius: 10px;
+      border: 1px solid #b8d3e8;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12), inset 0 0 10px rgba(255,255,255,0.8);
+      margin-bottom: 12px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #56a8e8 0%, #a5daf7 58%, #8fd158 59%, #4c9c2a 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    .avatar-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Icono estilo Windows Messenger por defecto */
+    .default-msn-icon {
+      width: 80px;
+      height: 95px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.25));
+    }
+
+    .msn-head {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 28%, #dff5c8 0%, #75b843 45%, #376b18 100%);
+      border: 1px solid rgba(255,255,255,0.7);
+      margin-bottom: -4px;
+      z-index: 2;
+    }
+
+    .msn-body {
+      width: 74px;
+      height: 52px;
+      border-radius: 36px 36px 14px 14px;
+      background: radial-gradient(circle at 35% 25%, #dff5c8 0%, #75b843 45%, #376b18 100%);
+      border: 1px solid rgba(255,255,255,0.7);
+    }
+
+    .profile-name {
+      font-size: 20px;
+      color: #365670;
+      font-weight: 400;
+      line-height: 1.2;
+    }
+
+    .profile-sub {
+      font-size: 13px;
+      color: #6b88a1;
+      margin-bottom: 14px;
+    }
+
+    .info-list {
+      width: 100%;
+      text-align: left;
+      padding-left: 12px;
+      font-size: 12.5px;
+      color: #55728a;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .social-row {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .social-orb {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(110, 165, 190, 0.7);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-decoration: none;
+      color: #fff;
+      font-size: 18px;
+      font-weight: bold;
+      background: linear-gradient(160deg, #98d3f2 0%, #6cb2d9 50%, #99d483 100%);
+      box-shadow: inset 0 2px 4px rgba(255,255,255,0.85), 0 2px 5px rgba(0,0,0,0.18);
+      transition: transform 0.15s;
+    }
+
+    .social-orb:hover {
+      transform: scale(1.08);
+      filter: brightness(1.08);
+    }
+
+    /* Columna Derecha (Contenido) */
+    .content-area {
+      padding: 18px 20px;
+      background: #fff;
+    }
+
+    .tab-pane {
+      display: none;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .tab-pane.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(3px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .content-title {
+      font-size: 24px;
+      font-weight: 300;
+      color: #6b8a9e;
+      border-bottom: 1px solid #d9e7f2;
+      padding-bottom: 4px;
+      margin-bottom: 12px;
+    }
+
+    .hero-banner {
+      width: 100%;
+      height: 145px;
+      border-radius: 10px;
+      border: 1px solid #8fc1e3;
+      margin-bottom: 12px;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 45%, #d6f5ff 0%, #52b1f2 45%, #1d6bc2 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #fff;
+      font-size: 16px;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.3);
+      box-shadow: inset 0 0 25px rgba(255,255,255,0.6), 0 3px 8px rgba(0,0,0,0.12);
+    }
+
+    .hero-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .intro-text {
+      font-size: 13px;
+      line-height: 1.5;
+      color: #5c7080;
+      margin-bottom: 14px;
+    }
+
+    .intro-text a {
+      color: #4f8eb5;
+    }
+
+    .two-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      border-top: 1px solid #d9e7f2;
+      padding-top: 12px;
+    }
+
+    .col-box {
+      font-size: 12px;
+      line-height: 1.5;
+      color: #5c7080;
+    }
+
+    .col-box:first-child {
+      border-right: 1px solid #d9e7f2;
+      padding-right: 14px;
+    }
+
+    .badge-title {
+      background: linear-gradient(180deg, #e3f5b8 0%, #c6e88b 100%);
+      color: #4a6b22;
+      padding: 1px 6px;
+      border-radius: 3px;
+      font-size: 11px;
+      font-weight: 600;
+      margin-right: 4px;
+      border: 1px solid #b4d678;
+    }
+
+    /* Galería de ejemplo */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .gallery-card {
+      height: 105px;
+      border-radius: 6px;
+      border: 1px solid #b5d2e8;
+      background: linear-gradient(135deg, #d6ecfc 0%, #e5f5d5 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 12px;
+      color: #4d6e87;
+      box-shadow: inset 0 1px 0 #fff;
+    }
+
+    /* Barra de tareas inferior (Taskbar Windows 7) */
+    .taskbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 8px;
+      padding: 4px 6px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.45) 0%, rgba(160, 205, 240, 0.5) 50%, rgba(130, 185, 230, 0.6) 100%);
+      border-radius: 4px;
+      border: 1px solid rgba(255,255,255,0.65);
+    }
+
+    .taskbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .start-orb {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid #164e7a;
+      background: radial-gradient(circle at 35% 30%, #a6e3ff 0%, #2b8be0 50%, #0f4c8a 100%);
+      box-shadow: inset 0 2px 3px rgba(255,255,255,0.85), 0 1px 4px rgba(0,0,0,0.35);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .lang-btn {
+      flex: 1;
+      max-width: 190px;
+      height: 28px;
+      border-radius: 4px;
+      font-size: 13px;
+      color: #fff;
+      cursor: pointer;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.4);
+      border: 1px solid rgba(0,0,0,0.25);
+      box-shadow: inset 0 1px 1px rgba(255,255,255,0.75);
+    }
+
+    .lang-btn.blue {
+      background: linear-gradient(180deg, #9ad0f5 0%, #5ca8e6 49%, #3d8fd6 50%, #7cc0f2 100%);
+    }
+
+    .lang-btn.green {
+      background: linear-gradient(180deg, #d7ed9d 0%, #a5d14b 49%, #88b82e 50%, #b9de6a 100%);
+    }
+
+    .lang-btn:hover {
+      filter: brightness(1.08);
+    }
+
+    .tray-icons {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: #2c4a66;
+      padding-right: 4px;
+    }
+
+    .footer-credit {
+      text-align: center;
+      font-size: 11px;
+      color: #3c5f47;
+      margin-top: 6px;
+      opacity: 0.85;
+    }
+
+    /* Adaptable para celulares */
+    @media (max-width: 680px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        border-right: none;
+        border-bottom: 1px solid #d5e4f0;
+      }
+      .two-cols {
+        grid-template-columns: 1fr;
+      }
+      .col-box:first-child {
+        border-right: none;
+        padding-right: 0;
+        border-bottom: 1px solid #d9e7f2;
+        padding-bottom: 10px;
+      }
+      .search-box {
+        display: none;
+      }
+    }
+  </style>
 </head>
 <body>
-  <!-- Contenido de tu página -->
-</body>
-</html>
+
+  <div class="aero-window">
+    <!-- Barra superior de la ventana -->
+    <div class="title-bar">
+      <span>6sxkq — Internet Explorer</span>
+      <div class="window-controls">
+        <div class="win-btn" title="Minimizar">—</div>
+        <div class="win-btn" title="Maximizar">□</div>
+        <div class="win-btn close" title="Cerrar">✕</div>
+      </div>
+    </div>
+
+    <!-- Barra de navegación -->
+    <div class="nav-bar">
+      <div class="nav-arrows">
+        <button class="arrow-btn" onclick="prevTab()" title="Atrás">←</button>
+        <button class="arrow-btn" onclick="nextTab()" title="Adelante">→</button>
+      </div>
+      <div class="address-bar">
+        <span id="url-text">https://6sxkq.github.io/home</span>
+        <span>⌄</span>
+      </div>
+      <div class="search-box">
+        <input type="text" placeholder="Buscar...">
+        <span>🔍</span>
+      </div>
+    </div>
+
+    <!-- Cuerpo del navegador -->
+    <div class="browser-inner">
+      <!-- Favoritos -->
+      <div class="bookmarks-bar">
+        <span class="bookmark-item">☀️ | ⭐</span>
+        <span class="bookmark-item">🌐 Recently visited +</span>
+        <span class="bookmark-item">🧩 Bookmarks +</span>
+        <span class="bookmark-item">🔋 Quick Saves +</span>
+      </div>
+
+      <!-- Pestañas -->
+      <div class="tabs-bar">
+        <button class="tab-btn active" onclick="openTab('home', this)">
+          <span data-es="inicio" data-en="home">inicio</span> <span>👤</span>
+        </button>
+        <button class="tab-btn" onclick="openTab('terms', this)">
+          <span data-es="términos" data-en="terms">términos</span> <span>📄</span>
+        </button>
+        <button class="tab-btn" onclick="openTab('prices', this)">
+          <span data-es="precios" data-en="prices">precios</span> <span>≡</span>
+        </button>
+        <button class="tab-btn" onclick="openTab('gallery', this)">
+          <span data-es="galería" data-en="gallery">galería</span> <span>📁</span>
+        </button>
+      </div>
+
+      <!-- Contenido principal -->
+      <div class="main-grid">
+        <!-- Barra lateral (Perfil) -->
+        <aside class="sidebar">
+          <div class="avatar-frame">
+            <!-- Para usar tu propia foto, borra el div .default-msn-icon y descomenta la img: -->
+            <!-- <img src="./avatar.png" alt="Avatar"> -->
+            <div class="default-msn-icon">
+              <div class="msn-head"></div>
+              <div class="msn-body"></div>
+            </div>
+          </div>
+
+          <div class="profile-name">6sxkq</div>
+          <div class="profile-sub">info / info / info</div>
+
+          <div class="info-list">
+            <div>🌳 <strong data-es="estado:" data-en="status:">estado:</strong> <span data-es="disponible" data-en="here">disponible</span></div>
+            <div>🌿 <span data-es="dato dos" data-en="two">dato dos</span></div>
+            <div>💡 <span data-es="dato tres" data-en="three">dato tres</span></div>
+          </div>
+
+          <div class="social-row">
+            <a href="#" class="social-orb" title="Instagram">📷</a>
+            <a href="#" class="social-orb" title="Twitter / X">🐦</a>
+            <a href="#" class="social-orb" title="Correo">✉️</a>
+          </div>
+        </aside>
+
+        <!-- Área de contenido por pestañas -->
+        <main class="content-area">
+          <!-- Pestaña 1: Inicio -->
+          <section id="home" class="tab-pane active">
+            <h1 class="content-title" data-es="Título Aquí" data-en="Title Here">Título Aquí</h1>
+            
+            <div class="hero-banner">
+              <!-- Cambia esto por tu banner: <img src="./banner.jpg" alt="Banner"> -->
+              <span>✨ Tu banner Frutiger Aero aquí ✨</span>
+            </div>
+
+            <p class="intro-text" data-es="🌐 ¡Bienvenido a mi portafolio! Aquí puedes encontrar mis trabajos, proyectos y toda la información necesaria para contactarme." data-en="🌐 Welcome to my portfolio! Here you can find my work, projects, and all the info needed to reach out to me.">
+              🌐 ¡Bienvenido a mi portafolio! Aquí puedes encontrar mis trabajos, proyectos y toda la información necesaria para contactarme.
+            </p>
+
+            <div class="two-cols">
+              <div class="col-box">
+                <span class="badge-title" data-es="sobre mí" data-en="about">sobre mí</span>
+                <span data-es="Escribe aquí una breve presentación sobre lo que haces, tus herramientas favoritas o tu estilo." data-en="Write a short introduction about what you do, your favorite tools, or your style.">
+                  Escribe aquí una breve presentación sobre lo que haces, tus herramientas favoritas o tu estilo.
+                </span>
+              </div>
+              <div class="col-box">
+                <span class="badge-title" data-es="novedades" data-en="updates">novedades</span>
+                <span data-es="Comisiones abiertas o proyectos recientes que quieras destacar en la página principal." data-en="Open commissions or recent projects you want to highlight on the main page.">
+                  Comisiones abiertas o proyectos recientes que quieras destacar en la página principal.
+                </span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Pestaña 2: Términos -
